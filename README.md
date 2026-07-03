@@ -1,6 +1,6 @@
 # Asset Auto Cache Busting
 
-Automatically appends the file's last-modified time (mtime) as the version query string for enqueued scripts and styles, ensuring effective cache-busting.
+Automatically appends the file's last-modified time (mtime) as the version query string for enqueued scripts and styles, ensuring cache-busting.
 
 ## Description
 

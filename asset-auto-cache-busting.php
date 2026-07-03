@@ -12,7 +12,6 @@ Text Domain: asset-auto-cache-busting
 Domain Path: /languages
 Requires WP: 6.0
 Requires PHP: 7.0
-Network:     false
 */
 
 namespace AssetAutoCacheBusting;
@@ -69,13 +68,6 @@ function update_asset_src_version( $src, $handle ) {
 
 	return $src;
 }
-
-/**
- * Initialize the plugin text domain for translations.
- */
-\add_action( 'plugins_loaded', function() {
-    \load_plugin_textdomain( 'asset-auto-cache-busting', false, \dirname( \plugin_basename( __FILE__ ) ) . '/languages' );
-} );
 
 \add_filter( 'script_loader_src', __NAMESPACE__ . '\\update_asset_src_version', 10, 2 );
 \add_filter( 'style_loader_src', __NAMESPACE__ . '\\update_asset_src_version', 10, 2 );

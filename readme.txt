@@ -1,7 +1,7 @@
 === Asset Auto Cache Busting ===
 Contributors: neojp
 Donate link: https://ko-fi.com/neojp
-Tags: cache, performance, assets, scripts, styles, optimization, developer-tools
+Tags: cache, performance, assets, optimization, developer-tools
 Requires at least: 6.0
 Tested up to: 7.0
 Stable tag: 1.0.0
@@ -9,7 +9,7 @@ Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Automatically appends the file's last-modified time (mtime) as the version query string for enqueued scripts and styles, ensuring effective cache-busting.
+Automatically appends the file's last-modified time (mtime) as the version query string for enqueued scripts and styles, ensuring cache-busting.
 
 == Description ==
 
