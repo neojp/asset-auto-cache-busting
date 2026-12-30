@@ -38,8 +38,6 @@ jobs:
       - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
         with:
           build-dir: build/asset-auto-cache-busting
-          # 1.0.0 is published exactly as it was approved, when the current WordPress version was 7.0.
-          ignore-codes: ${{ github.ref_name == 'v1.0.0' && 'outdated_tested_upto_header' || '' }}
 
   publish:
     needs: [lint, plugin-check]
