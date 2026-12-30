@@ -85,7 +85,7 @@ If this plugin has helped you save time or improved your workflow, consider supp
 * This is the initial release of Asset Auto Cache Busting. No special upgrade steps are required.
 
 == Author ==
-This plugin is developed and maintained by **Joan Piedra** ([@neojp](https://profiles.wordpress.org/neojp/)). You can find more of my work at [https://joanpiedra.com/](https://joanpiedra.com/)
+This plugin is developed and maintained by **Joan Piedra** ([@neojp](https://profiles.wordpress.org/neojp/)). You can find more of my work at [https://joan.dev/](https://joan.dev/)
 
 == Sponsored by ==
 This plugin is proudly maintained and sponsored by [256bits.dev](https://256bits.dev/)

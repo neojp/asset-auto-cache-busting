@@ -86,7 +86,7 @@ If this plugin has helped you save time or improved your workflow, consider supp
 * Initial release.
 
 ## Author
-This plugin is developed and maintained by **Joan Piedra** ([@neojp](https://profiles.wordpress.org/neojp/)). You can find more of my work at [joanpiedra.com](https://joanpiedra.com/)
+This plugin is developed and maintained by **Joan Piedra** ([@neojp](https://profiles.wordpress.org/neojp/)). You can find more of my work at [joan.dev](https://joan.dev/)
 
 ## Sponsored by
 This plugin is proudly maintained and sponsored by [256bits.dev](https://256bits.dev/) 
