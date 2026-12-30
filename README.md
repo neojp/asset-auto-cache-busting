@@ -78,6 +78,10 @@ If this plugin has helped you save time or improved your workflow, consider supp
 
 ## Changelog
 
+### 1.0.1
+* Set the minimum WordPress version with the header WordPress recognizes.
+* Tested up to WordPress 7.2.
+
 ### 1.0.0
 * Initial release.
 
