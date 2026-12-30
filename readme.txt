@@ -70,10 +70,6 @@ Contributions are always welcome! Whether it’s a bug fix, documentation improv
 If this plugin has helped you save time or improved your workflow, consider supporting its development:
 [https://ko-fi.com/neojp](https://ko-fi.com/neojp)
 
-== Screenshots ==
-
-1. The plugin operates automatically in the background. No settings page is required; it simply works upon activation.
-
 == Changelog ==
 
 = 1.0.0 =
