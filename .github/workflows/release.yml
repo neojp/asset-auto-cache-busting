@@ -1,0 +1,73 @@
+# Pushing a tag such as v1.1.0 checks the plugin, then publishes it on WordPress.org and GitHub.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.0', '8.1', '8.5']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: php -l asset-auto-cache-busting.php
+
+  plugin-check:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: tools/check-version.sh "${TAG#v}"
+      - run: tools/build-zip.sh HEAD plugin.zip
+      - run: unzip -q plugin.zip -d build
+      - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
+        with:
+          build-dir: build/asset-auto-cache-busting
+          # 1.0.0 is published exactly as it was approved, when the current WordPress version was 7.0.
+          ignore-codes: ${{ github.ref_name == 'v1.0.0' && 'outdated_tested_upto_header' || '' }}
+
+  publish:
+    needs: [lint, plugin-check]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: tools/build-zip.sh "$TAG" asset-auto-cache-busting.zip
+      - run: unzip -q asset-auto-cache-busting.zip -d build
+      # WordPress.org goes first: if it fails, the job can be run again, because it skips a version that is already there.
+      - name: Publish on WordPress.org
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        env:
+          SVN_USERNAME: ${{ secrets.WP_SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.WP_SVN_PASSWORD }}
+          SLUG: asset-auto-cache-busting
+          BUILD_DIR: build/asset-auto-cache-busting
+      - name: List the commits since the previous version
+        run: |
+          previous="$(git describe --tags --abbrev=0 --match 'v*' "$TAG^" 2>/dev/null || true)"
+          git log --reverse --format='- %s' "${previous:+$previous..}$TAG" > notes.md
+      - name: Publish on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$TAG" asset-auto-cache-busting.zip --verify-tag --title "$TAG" --notes-file notes.md
