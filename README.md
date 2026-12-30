@@ -1,3 +1,5 @@
+![Asset Auto Cache Busting: every asset gets a fresh URL](https://raw.githubusercontent.com/neojp/asset-auto-cache-busting/main/.wordpress-org/banner-1544x500.png)
+
 # Asset Auto Cache Busting
 
 Automatically appends the file's last-modified time (mtime) as the version query string for enqueued scripts and styles, ensuring cache-busting.
