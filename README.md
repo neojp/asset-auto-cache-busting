@@ -89,6 +89,9 @@ If this plugin has helped you save time or improved your workflow, consider supp
 This plugin is developed and maintained by **Joan Piedra** ([@neojp](https://profiles.wordpress.org/neojp/)). You can find more of my work at [joan.dev](https://joan.dev/)
 
 ## Sponsored by
+
+[<img src="https://raw.githubusercontent.com/neojp/asset-auto-cache-busting/main/.wordpress-org/icon-256x256.png" alt="256bits" width="128" height="128">](https://256bits.dev/)
+
 This plugin is proudly maintained and sponsored by [256bits.dev](https://256bits.dev/) 
 
 ## License
