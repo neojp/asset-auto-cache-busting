@@ -4,7 +4,7 @@ Donate link: https://ko-fi.com/neojp
 Tags: cache, performance, assets, optimization, developer-tools
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -71,6 +71,9 @@ If this plugin has helped you save time or improved your workflow, consider supp
 [https://ko-fi.com/neojp](https://ko-fi.com/neojp)
 
 == Changelog ==
+
+= 1.0.2 =
+* Changed the author link to joan.dev.
 
 = 1.0.1 =
 * Set the minimum WordPress version with the header WordPress recognizes.

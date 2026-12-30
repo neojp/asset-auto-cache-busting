@@ -78,6 +78,9 @@ If this plugin has helped you save time or improved your workflow, consider supp
 
 ## Changelog
 
+### 1.0.2
+* Changed the author link to joan.dev.
+
 ### 1.0.1
 * Set the minimum WordPress version with the header WordPress recognizes.
 * Tested up to WordPress 7.2.

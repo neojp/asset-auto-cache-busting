@@ -3,7 +3,7 @@
 Plugin Name: Asset Auto Cache Busting
 Plugin URI:  https://github.com/neojp/asset-auto-cache-busting/
 Description: Automatically appends the file's last-modified time (mtime) as the version query string for enqueued scripts and styles, ensuring effective cache-busting.
-Version:     1.0.1
+Version:     1.0.2
 Author:      Joan Piedra (@neojp)
 Author URI:  https://joan.dev/
 License:     GPLv2 or later
